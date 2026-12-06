@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -146,10 +147,12 @@ fun MyVocabularyApp() {
                         val isSelected = currentDestination.hierarchy.any {
                             it.hasRoute(destination.route::class)
                         }
+                        val label = stringResource(destination.label)
 
                         NavigationBarItem(
+                            modifier = Modifier.semantics {contentDescription = label},
                             selected = isSelected,
-                            label = { Text(text = stringResource(destination.label)) },
+                            label = { Text(text = label) },
                             icon = { Icon(destination.icon, contentDescription = null) },
                             onClick = {
                                 navController.navigate(destination.route) {
